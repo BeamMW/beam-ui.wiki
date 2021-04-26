@@ -20,8 +20,7 @@
     git checkout <branch-name>
     ```
 
-    `<branch-name>` could be any branch, tag or commit after release `double_doppler_4.2`.  
-    for example, if you switch to `testnet` branch on `beam` repository you build testnet version of the wallet's UI. 
+    `<branch-name>` could be any branch, tag or commit after release `double_doppler_4.2`. For example, if you switch to `testnet` branch on `beam` repository you build testnet version of the wallet's UI. 
 
 3. This project has Beam as a submodule, so, update it too.
 
