@@ -15,7 +15,7 @@
     ```
 
   
-2. If you wish to build desktop UI with specific version of beam  
+2. If you wish to build desktop UI for the specific version/release you should check out it first.
     ```
     git checkout <branch-name>
     ```
