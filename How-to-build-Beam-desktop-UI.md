@@ -11,15 +11,9 @@
 1. Clone Beam UI sources before building  
     ```
     git clone https://github.com/BeamMW/beam-ui.git
-    ```  
-
-1. This project has Beam as a submodule, so, update it too
     ```
-    cd beam-ui
-    git submodule update --init --recursive -- "beam"
-    ```
-
-1. If you wish to build desktop UI with specific version of beam  
+  
+2. If you wish to build desktop UI with specific version of beam  
  Go to `beam` subfolder 
     ```
     cd beam
@@ -27,6 +21,12 @@
     ```
  `<branch-name>` could be any branch, tag or commit after release `double_doppler_4.2`.  
  for example, if you switch to `testnet` branch on `beam` repository you build testnet version of the wallet's UI. 
+
+3. This project has Beam as a submodule, so, update it too
+    ```
+    cd beam-ui
+    git submodule update --init --recursive -- "beam"
+    ```
 
 ## Note about version
 The version of `beam-ui` consists from two parts:
