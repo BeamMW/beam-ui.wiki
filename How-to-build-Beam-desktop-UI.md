@@ -54,9 +54,10 @@ Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS ins
 1. Install dependencies
     ```
     sudo add-apt-repository ppa:beineri/opt-qt-5.15.2-bionic
+    sudo add-apt-repository ppa:ubuntu-toolchain-r/test
     sudo add-apt-repository ppa:mhier/libboost-latest
     sudo apt-get update && sudo apt-get upgrade
-    sudo apt-get install g++-8 libssl-dev curl wget git make 
+    sudo apt-get install g++-9 libssl-dev curl wget git make 
     sudo apt-get install libgl1-mesa-dev zlib1g-dev libboost1.67-dev
     sudo apt-get install qt515base qt515declarative qt515svg qt515tools qt515webengine
     ```
@@ -69,7 +70,7 @@ Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS ins
 
 1. Go to the Beam UI project folder and start the release build
     ```
-    export PATH=/opt/qt511/bin:$PATH && export CC=gcc-8 && export CXX=g++-8
+    export PATH=/opt/qt511/bin:$PATH && export CC=gcc-9 && export CXX=g++-9
     cmake -DCMAKE_BUILD_TYPE=Release -DBEAM_USE_STATIC_QT=FALSE -DBEAM_HW_WALLET=Off && make -j4
     ```
 
