@@ -70,7 +70,7 @@ Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS ins
 
 1. Go to the Beam UI project folder and start the release build
     ```
-    export PATH=/opt/qt511/bin:$PATH && export CC=gcc-9 && export CXX=g++-9
+    export PATH=/opt/qt515/bin:$PATH && export CC=gcc-9 && export CXX=g++-9
     cmake -DCMAKE_BUILD_TYPE=Release -DBEAM_USE_STATIC_QT=FALSE -DBEAM_HW_WALLET=Off && make -j4
     ```
 
