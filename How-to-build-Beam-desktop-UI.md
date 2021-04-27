@@ -25,7 +25,7 @@
 3. This project has Beam as a submodule, so, update it too.
 
     ```
-    git submodule update --init --recursive -- "beam"
+    git submodule update --init --recursive
     ```
 
 ## Note about version
