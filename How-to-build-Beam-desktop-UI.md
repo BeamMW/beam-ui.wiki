@@ -10,6 +10,7 @@
 
 1. Clone Beam UI sources before building and cd to the checked out folder
     ```
+    sudo apt-get intstall git
     git clone https://github.com/BeamMW/beam-ui.git
     cd beam-ui
     ```
