@@ -48,9 +48,9 @@ The version of `beam-ui` consists from two parts:
 1. After finishing your build you'll find t`BeamWallet` (GUI wallet) in the `beam-ui/ui` folder.
 1. Server instructions result only in a valid build and enable you running all the CLI tools. They are not intended to ensure that you would be able to run the UI. Desktop build instructions include additional steps to ensure that the UI can be launched.
 
-## Ubuntu 18.04 Desktop
+## Ubuntu 18.04
 
-Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install. If your're building on an aged system please check that steps 1, 2 & 4 do not overwrite/conflict with more recent versions of cmake, boost & qt that might have been installed before. You can omit cmake/boost/qt installation if you already have more recent versions.
+Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop & Server LTS installation. If your're building on an aged system please check that steps 1, 2 & 4 do not overwrite/conflict with more recent versions of cmake, boost & qt that might have been installed before. You can omit cmake/boost/qt installation if you already have more recent versions.
 
 1. Install dependencies
     ```
@@ -80,56 +80,13 @@ Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS ins
     sudo apt-get install qt511quick* qt511graphicaleffects
     ```
 
-## Ubuntu 18.04 Server
+## Ubuntu 19.10
 
-Instructions below are valid for a clean default Ubuntu 18.04.03 Server LTS with all the updates applied during install. If your're building on an aged system please check that steps 1 & 2 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you already have more recent versions.
-
-1. Install dependencies
-    ```
-    sudo add-apt-repository ppa:beineri/opt-qt-5.11.0-bionic
-    sudo add-apt-repository ppa:mhier/libboost-latest
-    sudo apt-get update && sudo apt-get upgrade
-    sudo apt-get install g++-8 libssl-dev curl wget git make 
-    sudo apt-get install libgl1-mesa-dev zlib1g-dev libboost1.67-dev
-    sudo apt-get install qt511base qt511declarative qt511svg qt511tools 
-    ```
-
-1. Install cmake
-    ```
-    wget https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh
-    sudo sh ./cmake-3.13.0-Linux-x86_64.sh --skip-license --prefix=/usr
-    ```
-
-1. Go to the Beam project folder and start the release build
-    ```
-    export PATH=/opt/qt511/bin:$PATH && export CC=gcc-8 && export CXX=g++-8
-    cmake -DCMAKE_BUILD_TYPE=Release && make -j4
-    ```
-
-## Ubuntu 19.10 Server
-
-Instructions below are valid for a default Ubuntu 19.10 Server install with updates applied during install.
+Instructions below are valid for a minimal Ubuntu 19.10 Desktop & Server installation.
 
 1. Install dependencies
     ```
     sudo apt-get update && sudo apt-get upgrade
-    sudo apt-get install g++ git make cmake libboost-all-dev zlib1g-dev
-    sudo apt-get install libssl-dev qtbase5-dev qtdeclarative5-dev 
-    sudo apt-get install libqt5svg5-dev qttools5-dev qt5-default
-    ```
-
-1. Go to the Beam project folder and start the release build
-    ```
-    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
-    ```
-
-
-## Ubuntu 19.10 Desktop
-
-Instructions below are valid for a minimal Ubuntu 19.10 Desktop install with 'update during install' option enabled.
-
-1. Install dependencies
-    ```
     sudo apt-get install g++ git make cmake libboost-all-dev zlib1g-dev
     sudo apt-get install libssl-dev qtbase5-dev qtdeclarative5-dev 
     sudo apt-get install libqt5svg5-dev qttools5-dev qt5-default
@@ -169,9 +126,9 @@ Instructions below are valid for a clean CentOS 8.0-1905 minimal install. If you
     cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
     ```
 
-## Fedora 31 Workstation
+## Fedora 31
 
-Instructions below are valid for a default Fedora 31-1.9 Workstation install.
+Instructions below are valid for a default Fedora 31-1.9 Workstation & Server installations.
 
 1. Install dependencies
     ```
@@ -189,23 +146,6 @@ Instructions below are valid for a default Fedora 31-1.9 Workstation install.
 1. To be able to run the UI (BeamWallet) install additional dependencies
     ```
     sudo dnf install qt5-qtquickcontrols qt5-qtquickcontrols2
-    ```
-
-## Fedora 31 Server
-
-Instructions below are valid for a default Fedora 31-1.9 Headless Server install.
-
-1. Install dependencies
-    ```
-    sudo dnf update && shutdown -r now
-    sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
-    sudo dnf install zlib-devel openssl-devel tar qt5-qtbase-devel qt5-linguist
-    sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
-    ```
-
-1. Go to the Beam project folder and start the release build
-    ```
-    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
     ```
 
 # Mac
