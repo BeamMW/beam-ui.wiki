@@ -77,7 +77,7 @@ Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop & Serve
 
 1. To be able to run the UI (BeamWallet) install additional dependencies
     ```
-    sudo apt-get install qt511quick* qt511graphicaleffects
+    sudo apt-get install qt515quick* qt515graphicaleffects
     ```
 
 ## Ubuntu 19.10
