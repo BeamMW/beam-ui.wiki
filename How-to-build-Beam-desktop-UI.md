@@ -4,7 +4,7 @@
 1. `beam-ui` and `beam` project use `CMake` to generate build environment. The minimal supported version of `CMake` is **3.13** 
 1. Download and install `boost` library. The minimal supported version is 1.66
 1. Download and install `OpenSSL` library
-1. Download and install `Qt` library. The minimal version is 5.11
+1. Download and install `Qt` library. Recommended version is 5.15.2
 
 # Common part
 
