@@ -38,7 +38,7 @@ The version of `beam-ui` consists from two parts:
 1. Install Visual Studio >= 2017 with CMake support.
 1. Download and install Boost prebuilt binaries https://sourceforge.net/projects/boost/files/boost-binaries/1.68.0/boost_1_68_0-msvc-14.1-64.exe, also add `BOOST_ROOT` to the _Environment Variables_.
 1. Download and install OpenSSL prebuilt binaries https://slproweb.com/products/Win32OpenSSL.html (`Win64 OpenSSL v1.1.0h` for example) and add `OPENSSL_ROOT_DIR` to the _Environment Variables_.
-1. Download QT Online installer https://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe and install the latest QT 5.15. Then add `QT5_ROOT_DIR` to the _Environment Variables_ (usually it looks like `.../5.15.2/msvc2019_64`), also add `QML_IMPORT_PATH` (it should look like `%QT5_ROOT_DIR%\qml`). BTW disabling system antivirus on Windows makes QT installing process much faster.
+1. Download Qt Online installer https://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe and install Qt 5.15.2 with WebEngine component. Then add `QT5_ROOT_DIR` to the _Environment Variables_ (usually it looks like `.../5.15.2/msvc2019_64`), also add `QML_IMPORT_PATH` (it should look like `%QT5_ROOT_DIR%\qml`). BTW disabling system antivirus on Windows makes QT installing process much faster.
 1. Add `.../qt515/5.15.2/msvc2019_64/bin` and `.../boost_1_68_0/lib64-msvc-14.2` to the _System Path_.
 1. Open project folder in Visual Studio, select your target (`Release-x64` for example, if you downloaded 64bit Boost and OpenSSL) and select `CMake -> Build All`.
 1. Go to `CMake -> Cache -> Open Cache Folder -> beam` (you'll find binaries in `ui/...`).
