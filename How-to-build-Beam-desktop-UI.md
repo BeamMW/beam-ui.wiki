@@ -126,7 +126,7 @@ Instructions below are valid for a clean CentOS 8.0-1905 minimal install. If you
     cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
     ```
 
-## Fedora 31
+## Fedora 34 & 35
 
 Instructions below are valid for a default Fedora 31-1.9 Workstation & Server installations.
 
@@ -135,7 +135,8 @@ Instructions below are valid for a default Fedora 31-1.9 Workstation & Server in
     sudo dnf update && shutdown -r now
     sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
     sudo dnf install zlib-devel openssl-devel tar qt5-qtbase-devel qt5-linguist
-    sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
+    sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel
+    sudo dnf install qt5-qtwebengine-devel 
     ```
 
 1. Go to the Beam project folder and start the release build
