@@ -164,13 +164,13 @@ Instructions below are valid for a default Fedora 31-1.9 Workstation & Server in
     curl -O https://raw.githubusercontent.com/Homebrew/homebrew-core/5da5895add2f6b9320d654dd844d4827f6876c8b/Formula/boost.rb
     brew install ./boost.rb
     ```
-1. Download and install QT5.11 from the official website http://master.qt.io/new_archive/qt/5.11/5.11.0/qt-opensource-mac-x64-5.11.0.dmg
+1. Download and install QT5.15 from the official website https://www.qt.io/
 1. Set your Environment Variables by using the following:
     ```
     - export OPENSSL_ROOT_DIR="/usr/local/opt/openssl@1.1"
-    - export PATH=/Users/<username>/Qt5.11.0/5.11.0/clang_64/bin:$PATH
-    - export QT5_ROOT_DIR=/Users/<username>/Qt5.11.0/5.11.0/
-    - export QML_IMPORT_PATH="/Users/<username>/Qt5.11.0/5.11.0/qml"
+    - export PATH=/Users/<username>/Qt5.15.2/5.15.2/clang_64/bin:$PATH
+    - export QT5_ROOT_DIR=/Users/<username>/Qt5.15.2/5.15.2/
+    - export QML_IMPORT_PATH="/Users/<username>/Qt5.15.2/5.15.2/qml"
     ```
 1. Go to Beam project folder and call
     ```
