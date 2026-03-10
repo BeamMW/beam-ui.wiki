@@ -147,6 +147,17 @@ Instructions below are valid for Ubuntu 22.04 LTS (Jammy Jellyfish). This is the
     cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBEAM_HW_WALLET=Off -DCMAKE_CXX_FLAGS="-Wno-maybe-uninitialized"
     ```
 
+1. Ensure OpenSSL and Qt `bin` directories are in `PATH` (or `LD_LIBRARY_PATH` for OpenSSL libraries) for runtime and deployment:
+    ```bash
+    # For Qt Online Installer
+    export PATH=$QT6_ROOT_DIR/bin:$PATH
+    
+    # For custom OpenSSL (if not using system OpenSSL)
+    export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH  # For OpenSSL 1.1 libraries
+    # Or for OpenSSL 3.x in custom location:
+    export LD_LIBRARY_PATH=/usr/local/ssl/lib:$LD_LIBRARY_PATH
+    ```
+
 1. To run the UI (BeamWallet), install additional runtime QML dependencies only if using distro Qt packages:
     ```
     sudo apt install qml6-module-qtquick-controls qml6-module-qtquick-layouts
@@ -154,46 +165,93 @@ Instructions below are valid for Ubuntu 22.04 LTS (Jammy Jellyfish). This is the
     ```
     *Not required when using Qt Online Installer (recommended)*
 
-## Fedora 39+ (Recommended)
+## Fedora 42+ (Recommended)
 
-Instructions below are valid for Fedora 39 and later versions.
+Instructions below are valid for Fedora 42 and later versions.
 
 1. Install dependencies:
     ```
     sudo dnf update
-    sudo dnf groupinstall "Development Tools" -y
-    sudo dnf install git cmake gcc-c++ boost-devel openssl-devel -y
-    sudo dnf install zlib-devel libX11-devel libX11-xcb-devel -y
+    sudo dnf install @c-development @development-tools -y
+    sudo dnf install git cmake gcc-c++ openssl-devel -y
+    sudo dnf install zlib-devel libX11-devel -y
     sudo dnf install libXext-devel libXfixes-devel libXi-devel -y
     sudo dnf install libXrender-devel libxkbcommon-devel -y
-    sudo dnf install libxkbcommon-x11-devel libpci-devel libicu-devel -y
+    sudo dnf install libxkbcommon-x11-devel pciutils-devel -y
     sudo dnf install mesa-libGL-devel libglvnd-devel fontconfig-devel -y
     sudo dnf install freetype-devel libwebp-devel libzstd-devel -y
-    sudo dnf install libbsd-devel liblzma-devel libtiff-devel -y
+    sudo dnf install libbsd-devel xz-devel libtiff-devel -y
+    sudo dnf install xcb-util-wm-devel xcb-util-keysyms-devel xcb-util-devel xcb-util-image-devel xcb-util-renderutil-devel -y
+    sudo dnf install xcb-util-cursor xcb-util-cursor-devel -y
+    
+    # Qt6 WebEngine dependencies (required for UI components)
+    sudo dnf install alsa-lib-devel libXtst-devel libXcomposite-devel libXdamage-devel libXrandr-devel libxkbfile-devel libatomic mesa-libEGL-devel nss-devel cups-devel pulseaudio-libs-devel libgudev1-devel systemd-devel libcap-devel
+    
+    # Fedora 42 follows the OpenSSL 3.x deprecation of the ENGINE API. This package is marked as deprecated but still available for compatibility.
+    sudo dnf install openssl-devel-engine -y # Fedora 42
     ```
 
-1. Install Qt 6.8.3 using the Qt Online Installer (recommended) and set:
+1. Build Boost 1.75 manually (system boost may have compatibility issues):
     ```
+    # Download from SourceForge (for example)
+    wget https://sourceforge.net/projects/boost/files/boost/1.75.0/boost_1_75_0.tar.gz/download -O boost_1_75_0.tar.gz
+    
+    # Extract
+    tar -xzf boost_1_75_0.tar.gz
+    cd boost_1_75_0
+
+    # Bootstrap and build
+    ./bootstrap.sh --prefix=/usr/local
+    sudo ./b2 install --with-system --with-filesystem --with-program_options --with-thread --with-regex --with-log --with-locale --with-date_time --with-coroutine
+
+    export BOOST_ROOT=/usr/local
+    cd ..
+    ```
+
+1. Install Qt 6.8.3 using the Qt Online Installer with detailed module selection:
+    ```
+    # Download Qt Online Installer
+    curl -OL https://download.qt.io/official_releases/online_installers/qt-online-installer-linux-x64-online.run
+    chmod +x qt-online-installer-linux-x64-online.run
+    ./qt-online-installer-linux-x64-online.run
+
+    # During installation, select:
+    # Qt 6.8.3 with these modules:
+    # - Core (Desktop)
+    # - Additional Libraries:
+    #  - Qt 5 Compatibility module (Qt5Compat)
+    #  - Qt HTTP Server
+    #  - Qt Positioning
+    #  - Qt Serial Port
+    #  - Qt Shader Tools
+    #  - Qt WebChannel
+    #  - Qt WebSockets
+    #  - Qt WebView
+    # Extensions:
+    # - Qt WebEngine
+    #  - Qt 6.8.3
+    #   - Desktop
+
+    # Set environment variables after installation
     export QT6_ROOT_DIR=$HOME/Qt/6.8.3/gcc_64
     export QML_IMPORT_PATH=$QT6_ROOT_DIR/qml
+    export PATH=$QT6_ROOT_DIR/bin:$PATH
     ```
 
-    Alternatively, use distro Qt packages (module availability depends on repo state):
-    ```
-    sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qttools-devel -y
-    sudo dnf install qt6-qtwebengine-devel qt6-qtsvg-devel -y
-    export QT6_ROOT_DIR=/usr/lib64/qt6
+1. Ensure OpenSSL and Qt `bin` directories are in `PATH` for runtime and deploy tools:
+    ```bash
+    # For Qt Online Installer (already set above)
+    # export PATH=$QT6_ROOT_DIR/bin:$PATH
+    
+    # For custom OpenSSL (if not using system OpenSSL)
+    export PATH=/usr/local/ssl/bin:$PATH  # Adjust path as needed
+    export LD_LIBRARY_PATH=/usr/local/ssl/lib:$LD_LIBRARY_PATH  # For libraries
     ```
 
 1. Configure and build:
     ```
-    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBEAM_HW_WALLET=Off
+    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBEAM_HW_WALLET=Off -DCMAKE_CXX_FLAGS="-std=c++17 -Wno-error -Wno-maybe-uninitialized -Wno-cast-user-defined -Wno-free-nonheap-object"
     cmake --build build --parallel 4
-    ```
-
-1. To run the UI (BeamWallet), install additional dependencies if needed:
-    ```
-    sudo dnf install qt6-qtquickcontrols2 qt6-qtdeclarative
     ```
 
 # macOS 15+ (Sequoia and later)
@@ -298,7 +356,7 @@ export QML_IMPORT_PATH=$QT6_ROOT_DIR/qml
 
 - **Windows**: Windows 10 (latest updates) / Windows 11 / Windows Server 2022
 - **Linux**: Ubuntu 22.04+ LTS (recommended)
-- **Fedora**: Fedora 39+ (recommended)
+- **Fedora**: Fedora 42+ (recommended)
 - **macOS**: macOS 15+ (Sequoia)
 
 ## Qt6 requirements
