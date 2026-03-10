@@ -263,47 +263,62 @@ Instructions below are valid for macOS 15 (Sequoia) and later versions. This mat
     xcode-select --install
     ```
 
-1. Install Homebrew Package Manager:
-    ```
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-    ```
-
 1. Install necessary packages using Homebrew:
     ```
-    brew install openssl@3 cmake git boost
+    brew install openssl@3 cmake git
     ```
 
-1. Install Qt6 using Homebrew or the Qt Online installer:
+1. Install boost 1.75 manually:
 
-    **Option A: Homebrew**
     ```
-    brew install qt@6
-    export QT6_ROOT_DIR=$(brew --prefix qt@6)
+    brew install wget
+
+    # Download from SourceForge (for example)
+    wget https://sourceforge.net/projects/boost/files/boost/1.75.0/boost_1_75_0.tar.gz/download -O boost_1_75_0.tar.gz
+    
+    # Extract
+    tar -xzf boost_1_75_0.tar.gz
+    cd boost_1_75_0
+
+    # Bootstrap and build
+    ./bootstrap.sh --prefix=/usr/local
+    sudo ./b2 install cxxflags="-Wno-error -Wno-unknown-warning-option -Wno-unused-private-field -Wno-deprecated-declarations -Wno-enum-constexpr-conversion"
+
+    export BOOST_ROOT=/usr/local
+    cd ..
     ```
 
-    **Option B: Qt Online installer (recommended if Homebrew Qt lacks needed modules)**
+1. Install Qt 6.8.3 using the Qt Online Installer with detailed module selection:
     ```
-    wget https://download.qt.io/official_releases/online_installers/qt-unified-mac-x64-online.dmg
-    # Mount DMG and run installer, install Qt 6.8.3 with required modules
-    export QT6_ROOT_DIR=$HOME/Qt/6.8.3/macos
-    ```
+    # During installation, select:
+    # Qt 6.8.3 with these modules:
+    # - Core (Desktop)
+    # - Additional Libraries:
+    #  - Qt 5 Compatibility module (Qt5Compat)
+    #  - Qt HTTP Server
+    #  - Qt Positioning
+    #  - Qt Serial Port
+    #  - Qt Shader Tools
+    #  - Qt WebChannel
+    #  - Qt WebSockets
+    #  - Qt WebView
+    # Extensions:
+    # - Qt WebEngine
+    #  - Qt 6.8.3
+    #   - Desktop
 
-1. Set your environment variables:
-    ```
-    export OPENSSL_ROOT_DIR=$(brew --prefix openssl@3)
-    export PATH=$QT6_ROOT_DIR/bin:$PATH
+    # Set environment variables after installation
+    export QT6_ROOT_DIR=$HOME/Qt/6.8.3/gcc_64
     export QML_IMPORT_PATH=$QT6_ROOT_DIR/qml
-    ```
+    export PATH=$QT6_ROOT_DIR/bin:$PATH
 
 1. Configure and build:
     ```
-    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBEAM_HW_WALLET=Off
-    cmake --build build --parallel 4
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-Wno-error=deprecated-declarations -Wno-error=deprecated -Wno-error=deprecated-builtins -Wno-error=unused-variable" . && make -j8
     ```
 
 1. Use `cpack` to get a `.dmg` file:
     ```
-    cd build
     cpack
     ```
 
