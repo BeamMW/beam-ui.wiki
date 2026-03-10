@@ -121,19 +121,72 @@ Instructions below are valid for Ubuntu 22.04 LTS (Jammy Jellyfish). This is the
     sudo apt install libxi-dev libxrender-dev libxkbcommon-dev libxkbcommon-x11-dev libpci-dev libicu-dev -y
     sudo apt install libwebp-dev libzstd-dev libbsd-dev uuid-dev liblzma-dev libtiff-dev -y
     sudo apt install libasound2-dev libasound2t64 -y  # Required for Qt WebEngine on Ubuntu 24.04+
+
+    # Dependencies for Qt6 WebEngine
+    sudo apt install libxkbfile-dev libxkbfile1 libxtst-dev libxcomposite-dev libxdamage-dev libxrandr-dev -y
     ```
 
-1. Install Qt 6.8.3 using the Qt Online Installer (recommended for the complete module set), then set:
+1. Install Qt 6.8.3 using the Qt Online Installer with detailed module selection:
     ```
+    # Download Qt Online Installer
+    wget https://download.qt.io/official_releases/online_installers/qt-online-installer-linux-x64-online.run
+    chmod +x qt-online-installer-linux-x64-online.run
+    ./qt-online-installer-linux-x64-online.run
+
+    # During installation, select:
+    # Qt 6.8.3 with these modules:
+    # - Core (Desktop)
+    # - Additional Libraries:
+    #  - Qt 5 Compatibility module (Qt5Compat)
+    #  - Qt HTTP Server
+    #  - Qt Positioning
+    #  - Qt Serial Port
+    #  - Qt Shader Tools
+    #  - Qt WebChannel
+    #  - Qt WebSockets
+    #  - Qt WebView
+    # Extensions:
+    # - Qt WebEngine
+    #  - Qt 6.8.3
+    #   - Desktop
+
+    # Set environment variables after installation
     export QT6_ROOT_DIR=$HOME/Qt/6.8.3/gcc_64
     export QML_IMPORT_PATH=$QT6_ROOT_DIR/qml
+    export PATH=$QT6_ROOT_DIR/bin:$PATH
     ```
 
-    Alternatively, use distro Qt packages, but ensure they include all required modules from the **Required Qt6 modules** section:
+1. Build Boost 1.75 manually (system boost may have compatibility issues):
+    <details>
+
+
     ```
-    sudo apt install qt6-base-dev qt6-declarative-dev qt6-tools-dev -y
-    sudo apt install qt6-webengine-dev qt6-svg-dev qt6-websockets-dev -y
-    export QT6_ROOT_DIR=/usr/lib/x86_64-linux-gnu/qt6
+    # Download from SourceForge (for example)
+    wget https://sourceforge.net/projects/boost/files/boost/1.75.0/boost_1_75_0.tar.gz/download -O boost_1_75_0.tar.gz
+    
+    # Extract
+    tar -xzf boost_1_75_0.tar.gz
+    cd boost_1_75_0
+
+    # Bootstrap and build
+    ./bootstrap.sh --prefix=/usr/local
+    sudo ./b2 install --with-system --with-filesystem --with-program_options --with-thread --with-regex --with-log --with-locale --with-date_time --with-coroutine
+
+    export BOOST_ROOT=/usr/local
+    cd ..
+    ```
+
+    </details>
+
+1. Ensure OpenSSL and Qt `bin` directories are in `PATH` (or `LD_LIBRARY_PATH` for OpenSSL libraries) for runtime and deployment:
+    ```bash
+    # For Qt Online Installer
+    export PATH=$QT6_ROOT_DIR/bin:$PATH
+    
+    # For custom OpenSSL (if not using system OpenSSL)
+    export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH  # For OpenSSL 1.1 libraries
+    # Or for OpenSSL 3.x in custom location:
+    export LD_LIBRARY_PATH=/usr/local/ssl/lib:$LD_LIBRARY_PATH
     ```
 
 1. Configure and build:
@@ -147,23 +200,6 @@ Instructions below are valid for Ubuntu 22.04 LTS (Jammy Jellyfish). This is the
     cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBEAM_HW_WALLET=Off -DCMAKE_CXX_FLAGS="-Wno-maybe-uninitialized"
     ```
 
-1. Ensure OpenSSL and Qt `bin` directories are in `PATH` (or `LD_LIBRARY_PATH` for OpenSSL libraries) for runtime and deployment:
-    ```bash
-    # For Qt Online Installer
-    export PATH=$QT6_ROOT_DIR/bin:$PATH
-    
-    # For custom OpenSSL (if not using system OpenSSL)
-    export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH  # For OpenSSL 1.1 libraries
-    # Or for OpenSSL 3.x in custom location:
-    export LD_LIBRARY_PATH=/usr/local/ssl/lib:$LD_LIBRARY_PATH
-    ```
-
-1. To run the UI (BeamWallet), install additional runtime QML dependencies only if using distro Qt packages:
-    ```
-    sudo apt install qml6-module-qtquick-controls qml6-module-qtquick-layouts
-    sudo apt install qml6-module-qtwebengine qml6-module-qtwebchannel
-    ```
-    *Not required when using Qt Online Installer (recommended)*
 
 ## Fedora 42+ (Recommended)
 
