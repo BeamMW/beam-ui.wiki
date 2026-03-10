@@ -344,9 +344,10 @@ Instructions below are valid for macOS 15 (Sequoia) and later versions. This mat
     #   - Desktop
 
     # Set environment variables after installation
-    export QT6_ROOT_DIR=$HOME/Qt/6.8.3/gcc_64
+    export QT6_ROOT_DIR=$HOME/Qt/6.8.3/macos
     export QML_IMPORT_PATH=$QT6_ROOT_DIR/qml
     export PATH=$QT6_ROOT_DIR/bin:$PATH
+    ```
 
 1. Configure and build:
     ```
