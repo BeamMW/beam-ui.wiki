@@ -359,7 +359,7 @@ Instructions below are valid for macOS 15 (Sequoia) and later versions. This mat
     cpack
     ```
 
-1. You'll find binaries in `build/ui/`.
+1. You'll find binaries in `build/`.
 
 # Common Issues and Solutions
 
